@@ -1,0 +1,27 @@
+import numpy as np
+from google.colab import files
+np.random.seed(42)
+n = 100000  
+coins = np.random.randint(0, 2, size=n)
+
+dice = np.random.randint(1, 7, size=n)
+
+p_heads_emp = np.mean(coins == 1)
+
+p_six_emp   = np.mean(dice == 6)
+p_even_emp  = np.mean(dice % 2 == 0)
+print("===== Coin Flip =====")
+print("Empirical  P(heads):", round(p_heads_emp, 4))
+print("Theoretical P(heads):", 0.5)
+
+print("\n===== Dice Roll =====")
+print("Empirical  P(six) :", round(p_six_emp, 4))
+print("Theoretical P(six):", round(1/6, 4))
+
+print("\nEmpirical  P(even):", round(p_even_emp, 4))
+print("Theoretical P(even):", 0.5)
+
+print("\n--- Dice Frequency ---")
+for face in range(1, 7):
+    emp = np.mean(dice == face)
+    print(f"  P({face}): empirical={emp:.4f}  theoretical={1/6:.4f}")
